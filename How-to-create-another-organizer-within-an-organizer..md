@@ -2,7 +2,7 @@ Sometimes an action may not make sense in the context of the main organizer.
 It may help to turn that action into another organizer.
 
 A sub-organizer is just includes both a `LightService::Action` and a `LightService::Organizer`
-i.e. it uses `execute` and within it uses `with(context).reduce([...])`
+i.e. it uses `execute do |context| ... end` and within the block, it uses `with(context).reduce([...])`
 
 ```ruby
 require 'light-service'

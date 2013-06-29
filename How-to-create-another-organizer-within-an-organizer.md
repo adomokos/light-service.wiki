@@ -39,8 +39,8 @@ module Barista
       espresso = with(coffee_bean_type: coffee_bean_type).reduce(
         [
           GrindsCoffee,
-          BoilsWater
-          PressesCoffee,
+          BoilsWater,
+          PressesCoffee
         ]
       )
 

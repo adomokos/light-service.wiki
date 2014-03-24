@@ -8,18 +8,19 @@ class SaveComment
   executed do |context|
     comment = context.fetch(:comment)
     post = context.fetch(:post)
+
+    unless comment.commenter.can_auto_approve_own_comment
+      # calling skip_all! will bypass PublishCommentAction execution
+      context.skip_all!
+    end
+
+    if post.errors.any?
+      # calling set_failure! will bypass PublishCommentAction execution
+      context.set_failure!
+    end
+
     post.comments << comment
     post.save
-  end
-
-  unless comment.commenter.can_auto_approve_own_comment
-    # calling skip_all! will bypass PublishCommentAction execution
-    context.skip_all!
-  end
-
-  if post.errors.any?
-    # calling set_failure! will bypass PublishCommentAction execution
-    context.set_failure!
   end
 end
 ```
